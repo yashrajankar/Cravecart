@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "name": "Double Beef Burger",
+    "price": 200,
+    "category": "Burger",
+    "image": "img/burger.png"
+  },
+  {
+    "id": 2,
+    "name": "Cheese Burger",
+    "price": 180,
+    "category": "Burger",
+    "image": "img/burger.png"
+  },
+  {
+    "id": 3,
+    "name": "Chicken Burger",
+    "price": 220,
+    "category": "Burger",
+    "image": "img/burger.png"
+  },
+  {
+    "id": 4,
+    "name": "Pepperoni Pizza",
+    "price": 350,
+    "category": "Pizza",
+    "image": "img/pizza.png"
+  },
+  {
+    "id": 5,
+    "name": "Veggie Pizza",
+    "price": 300,
+    "category": "Pizza",
+    "image": "img/pizza.png"
+  },
+  {
+    "id": 6,
+    "name": "Margherita Pizza",
+    "price": 280,
+    "category": "Pizza",
+    "image": "img/pizza.png"
+  },
+  {
+    "id": 7,
+    "name": "Fried Chicken Bucket",
+    "price": 420,
+    "category": "Chicken",
+    "image": "img/fried-chicken.png"
+  },
+  {
+    "id": 8,
+    "name": "Spicy Fried Chicken",
+    "price": 380,
+    "category": "Chicken",
+    "image": "img/fried-chicken.png"
+  },
+  {
+    "id": 9,
+    "name": "Chicken Roll",
+    "price": 150,
+    "category": "Roll",
+    "image": "img/chicken-roll.png"
+  },
+  {
+    "id": 10,
+    "name": "Special Chicken Roll",
+    "price": 180,
+    "category": "Roll",
+    "image": "img/chicken-roll.png"
+  },
+  {
+    "id": 11,
+    "name": "Italian Lasagna",
+    "price": 320,
+    "category": "Pasta",
+    "image": "img/lasagna.png"
+  },
+  {
+    "id": 12,
+    "name": "Cheese Lasagna",
+    "price": 350,
+    "category": "Pasta",
+    "image": "img/lasagna.png"
+  },
+  {
+    "id": 13,
+    "name": "Club Sandwich",
+    "price": 170,
+    "category": "Sandwich",
+    "image": "img/sandwich.png"
+  },
+  {
+    "id": 14,
+    "name": "Grilled Sandwich",
+    "price": 190,
+    "category": "Sandwich",
+    "image": "img/sandwich.png"
+  },
+  {
+    "id": 15,
+    "name": "Chicken Sandwich",
+    "price": 210,
+    "category": "Sandwich",
+    "image": "img/sandwich.png"
+  }
+]

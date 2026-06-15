@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CraveCart - Food Ordering Website</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <nav class="navbar flex between wrapper">
+        <a href="#" class="logo">CraveCart.</a>
+
+        <ul class="navlist flex gap-3">
+          <li><a href="#">Home</a></li>
+          <li><a href="#how-it-works">How it Works</a></li>
+          <li><a href="#menu">Menu</a></li>
+        </ul>
+
+        <div class="desktop-action flex gap-2">
+          <div class="auth-actions">
+            <span class="user-greeting" id="userGreeting"></span>
+            <button class="nav-btn" data-auth-open="login">Login</button>
+            <button class="nav-btn nav-btn-filled" data-auth-open="signup">
+              Sign Up
+            </button>
+            <button class="nav-btn" id="logoutBtn" style="display: none">
+              Logout
+            </button>
+          </div>
+          <button class="cart-icon" id="cartToggle" aria-label="Open cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-value" id="cartCount">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <ul class="mobile-menu" id="mobileMenu">
+          <li><a href="#">Home</a></li>
+          <li><a href="#how-it-works">How it Works</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li class="mobile-auth-actions">
+            <span class="user-greeting" id="mobileUserGreeting"></span>
+            <button class="nav-btn" data-auth-open="login">Login</button>
+            <button class="nav-btn nav-btn-filled" data-auth-open="signup">
+              Sign Up
+            </button>
+            <button class="nav-btn" id="mobileLogoutBtn" style="display: none">
+              Logout
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Your Cart & Checkout</h3>
+        <button class="cart-close" id="cartClose" aria-label="Close cart">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <p>Your cart is empty</p>
+          <small>Add any item from the menu.</small>
+        </div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display: none">
+        <div class="checkout-form">
+          <h4>Delivery Details</h4>
+          <input type="text" id="customerName" placeholder="Your name" />
+          <input type="tel" id="customerPhone" placeholder="Phone number" />
+          <textarea
+            id="customerAddress"
+            placeholder="Delivery address"
+          ></textarea>
+          <select id="paymentMethod">
+            <option value="">Select payment method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+          </select>
+          <small class="form-message" id="checkoutMessage"></small>
+        </div>
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <div class="cart-subtotal">
+          <span>Delivery Fee</span>
+          <span>₹30</span>
+        </div>
+        <div class="cart-subtotal cart-grand">
+          <span>Total</span>
+          <span id="cartGrandTotal">₹30</span>
+        </div>
+        <button class="btn btn-full" id="placeOrderBtn">
+          Confirm Order <i class="fa-solid fa-check"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-section flex wrapper">
+          <div class="content">
+            <h1>
+              Enjoy Your <br />Delicious
+              <span>Food</span>
+            </h1>
+            <p class="para">
+              We will fill your tummy with delicious<br/>
+              food and fast delivery.
+            </p>
+            <a href="#menu" class="btn">
+              View Menu <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            
+          </div>
+          <div class="img-container">
+            <img src="img/delivery-boy.png" alt="Delivery illustration" />
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="services" id="how-it-works">
+        <div class="wrapper">
+          <div class="text-center">
+            <h5>HOW IT WORKS</h5>
+            <h3>How this website works</h3>
+          </div>
+          <div class="service-container">
+  <div class="service-card">
+    <div class="service-icon">
+      <i class="fa-solid fa-user"></i>
+    </div>
+    <h3>Create Account</h3>
+    <p>Sign up or log in to start ordering your favorite food.</p>
+  </div>
+
+  <div class="service-card">
+    <div class="service-icon">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <h3>Choose Food</h3>
+    <p>Browse the menu and add the dishes you want to your cart.</p>
+  </div>
+
+  <div class="service-card">
+    <div class="service-icon">
+      <i class="fa-solid fa-location-dot"></i>
+    </div>
+    <h3>Add Details</h3>
+    <p>Enter your delivery address, phone number, and payment method.</p>
+  </div>
+
+  <div class="service-card">
+    <div class="service-icon">
+      <i class="fa-solid fa-motorcycle"></i>
+    </div>
+    <h3>Get It Delivered</h3>
+    <p>Confirm your order and we'll deliver it straight to your door.</p>
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="menu" class="menu-section">
+        <div class="wrapper">
+          <div class="text-center">
+            <h5>MENU</h5>
+            <h3>Food items available here</h3>
+          </div>
+          <div class="category-filter flex" id="categoryFilter"></div>
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search food name..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="card-list" id="productGrid"></div>
+          <p class="no-results" id="noResults" style="display: none">
+            No item found. Try another food name or category.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+
+    <!-- toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- scroll to top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- login and signup modal -->
+    <div class="modal-overlay" id="authModal">
+      <div class="modal auth-modal">
+        <button
+          class="cart-close auth-close"
+          id="authClose"
+          aria-label="Close login form"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">Login</button>
+          <button class="auth-tab" data-auth-tab="signup">Sign Up</button>
+        </div>
+
+        <form class="auth-form active" id="loginForm">
+          <h3>Login</h3>
+
+          <label for="loginEmail">Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter email"
+            autocomplete="email"
+          />
+
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter password"
+            autocomplete="current-password"
+          />
+
+          <small class="form-message" id="loginMessage"></small>
+          <button class="btn btn-full" type="submit">Login</button>
+        </form>
+
+        <form class="auth-form" id="signupForm">
+          <h3>Create Account</h3>
+
+          <label for="signupName">Name</label>
+          <input
+            type="text"
+            id="signupName"
+            placeholder="Enter name"
+            autocomplete="name"
+          />
+
+          <label for="signupEmail">Email</label>
+          <input
+            type="email"
+            id="signupEmail"
+            placeholder="Enter email"
+            autocomplete="email"
+          />
+
+          <label for="signupPassword">Password</label>
+          <input
+            type="password"
+            id="signupPassword"
+            placeholder="Minimum 4 characters"
+            autocomplete="new-password"
+          />
+
+          <small class="form-message" id="signupMessage"></small>
+          <button class="btn btn-full" type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- order success modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-icon"></div>
+        <h3>Order Confirmed</h3>
+        <p id="orderSummary">Your order has been added successfully.</p>
+        <button class="btn btn-full" id="modalClose">Okay</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
