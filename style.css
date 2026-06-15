@@ -331,10 +331,16 @@ header {
   background: var(--grey-light);
 }
 
-.cart-items {
+.cart-body {
   flex: 1;
   overflow-y: auto;
   padding: 1rem 1.5rem;
+  min-height: 0; /* critical: lets flex child shrink below content height */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+.cart-body::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
 }
 
 .cart-empty {
@@ -421,64 +427,108 @@ header {
 }
 
 .cart-footer {
-  padding: 1.5rem;
+  /* Pinned price summary + button — never scrolls, always visible */
   border-top: 1px solid var(--grey-light);
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  flex-shrink: 0;
+  background: white;
 }
 
 .checkout-form {
+  /* Lives inside the scrollable cart-body, above the cart items list */
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--grey-light);
+  gap: 0.55rem;
+  padding: 1rem 0 1.2rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--grey-light);
 }
 
 .checkout-form h4 {
-  font-size: 1.05rem;
-  margin-bottom: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
 }
 
 .checkout-form input,
 .checkout-form textarea,
 .checkout-form select {
   width: 100%;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid var(--grey-light);
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--grey-light);
   border-radius: 8px;
-  font: inherit;
+  font-family: inherit;
+  font-size: 0.9rem;
   color: var(--lead);
-  background: white;
+  background: var(--bg-color);
   outline: none;
-}
-
-.checkout-form textarea {
-  min-height: 76px;
-  resize: vertical;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .checkout-form input:focus,
 .checkout-form textarea:focus,
 .checkout-form select:focus {
   border-color: var(--gold);
+  background: white;
+}
+
+.checkout-form input::placeholder,
+.checkout-form textarea::placeholder {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.checkout-form textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.checkout-form select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-color: var(--bg-color);
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+.cart-price-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--grey-light);
 }
 
 .cart-subtotal {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
 }
 
 .cart-grand {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 800;
   color: var(--lead);
-  padding-top: 0.5rem;
+  padding-top: 0.6rem;
+  margin-top: 0.1rem;
   border-top: 1px solid var(--grey-light);
+}
+
+.cart-grand span:last-child {
+  color: var(--gold);
+}
+
+.cart-confirm-wrap {
+  padding: 1rem 1.5rem 1.2rem;
 }
 
 /*Hero*/
@@ -800,7 +850,9 @@ h1 span {
   font-size: 0.95rem;
   z-index: 999;
   transition: transform 0.35s ease;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: calc(100vw - 3rem);
+  text-align: center;
   box-shadow: var(--shadow-md);
   pointer-events: none;
 }
@@ -1005,9 +1057,6 @@ h1 span {
   .gap-2 {
     justify-content: center;
     gap: 1rem;
-  }
-  .hero-stats {
-    justify-content: center;
   }
 
   .cart-sidebar {

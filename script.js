@@ -22,7 +22,8 @@ const noResults      = document.getElementById("noResults");
 const cartCount      = document.getElementById("cartCount");
 const cartItems      = document.getElementById("cartItems");
 const cartEmpty      = document.getElementById("cartEmpty");
-const cartFooter     = document.getElementById("cartFooter");
+const cartFooter     = document.getElementById("cartFooter");   // checkout form
+const cartPriceSummary = document.getElementById("cartPriceSummary"); // pinned price+button
 const cartTotal      = document.getElementById("cartTotal");
 const cartGrandTotal = document.getElementById("cartGrandTotal");
 const cartSidebar    = document.getElementById("cartSidebar");
@@ -140,7 +141,7 @@ function getCheckoutDetails() {
 
 function validateCheckout(details) {
   if (details.name.length < 2) return "Please enter your name.";
-  if (details.phone.length < 10 || isNaN(Number(details.phone))) {
+  if (!/^\d{10}$/.test(details.phone)) {
     return "Please enter a valid 10 digit phone number.";
   }
   if (details.address.length < 8) return "Please enter a complete address.";
@@ -251,13 +252,17 @@ function updateCartUI() {
   if (cart.length === 0) {
     cartEmpty.style.display = "flex";
     cartFooter.style.display = "none";
-    cartItems.innerHTML = "";
-    cartItems.appendChild(cartEmpty);
+    cartPriceSummary.style.display = "none";
+    // Remove any rendered cart items but keep cartEmpty and checkout form in place
+    Array.from(cartItems.children).forEach(child => {
+      if (child !== cartEmpty && child !== cartFooter) child.remove();
+    });
     return;
   }
 
   cartEmpty.style.display = "none";
   cartFooter.style.display = "flex";
+  cartPriceSummary.style.display = "flex";
 
   const subtotal   = cart.reduce((sum, i) => sum + i.product.price * i.qty, 0);
   const grandTotal = subtotal + 30;
@@ -265,7 +270,11 @@ function updateCartUI() {
   cartTotal.textContent      = `₹${subtotal}`;
   cartGrandTotal.textContent = `₹${grandTotal}`;
 
-  cartItems.innerHTML = cart.map(item => `
+  // Remove only previously rendered cart-item rows (preserve cartEmpty + cartFooter)
+  Array.from(cartItems.querySelectorAll(".cart-item")).forEach(el => el.remove());
+
+  // Build item elements and insert before the checkout form
+  const itemsHTML = cart.map(item => `
     <div class="cart-item">
       <div class="cart-item-img">${categoryShortName[item.product.category] || "FD"}</div>
       <div class="cart-item-info">
@@ -279,6 +288,13 @@ function updateCartUI() {
       </div>
     </div>
   `).join("");
+
+  const temp = document.createElement("div");
+  temp.innerHTML = itemsHTML;
+  // Insert items before the checkout form (cartFooter) so order is: items → form
+  while (temp.firstChild) {
+    cartItems.insertBefore(temp.firstChild, cartFooter);
+  }
 
   cartItems.querySelectorAll(".qty-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -426,6 +442,8 @@ loginForm.addEventListener("submit", (e) => {
 
   currentUser = { name: user.name, email: user.email };
   localStorage.setItem("cravecartCurrentUser", JSON.stringify(currentUser));
+  // Pre-fill checkout name if cart form is empty
+  if (!customerName.value) customerName.value = user.name;
   loginForm.reset();
   updateAuthUI();
   closeAuth();

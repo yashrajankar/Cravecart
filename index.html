@@ -75,14 +75,15 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div class="cart-items" id="cartItems">
+      <!-- Scrollable body: items + checkout form -->
+      <div class="cart-body" id="cartItems">
         <div class="cart-empty" id="cartEmpty">
           <i class="fa-solid fa-bag-shopping"></i>
           <p>Your cart is empty</p>
           <small>Add any item from the menu.</small>
         </div>
-      </div>
-      <div class="cart-footer" id="cartFooter" style="display: none">
+        <!-- Checkout form lives inside the scroll area -->
+        <div class="checkout-form" id="cartFooter" style="display: none"></div>
         <div class="checkout-form">
           <h4>Delivery Details</h4>
           <input type="text" id="customerName" placeholder="Your name" />
@@ -99,21 +100,28 @@
           </select>
           <small class="form-message" id="checkoutMessage"></small>
         </div>
-        <div class="cart-subtotal">
-          <span>Subtotal</span>
-          <span id="cartTotal">₹0</span>
+      </div>
+      <!-- Pinned footer: price summary + confirm button -->
+      <div class="cart-footer" id="cartPriceSummary" style="display: none">
+        <div class="cart-price-summary">
+          <div class="cart-subtotal">
+            <span>Subtotal</span>
+            <span id="cartTotal">₹0</span>
+          </div>
+          <div class="cart-subtotal">
+            <span>Delivery Fee</span>
+            <span>₹30</span>
+          </div>
+          <div class="cart-subtotal cart-grand">
+            <span>Total</span>
+            <span id="cartGrandTotal">₹30</span>
+          </div>
         </div>
-        <div class="cart-subtotal">
-          <span>Delivery Fee</span>
-          <span>₹30</span>
+        <div class="cart-confirm-wrap">
+          <button class="btn btn-full" id="placeOrderBtn">
+            Confirm Order <i class="fa-solid fa-check"></i>
+          </button>
         </div>
-        <div class="cart-subtotal cart-grand">
-          <span>Total</span>
-          <span id="cartGrandTotal">₹30</span>
-        </div>
-        <button class="btn btn-full" id="placeOrderBtn">
-          Confirm Order <i class="fa-solid fa-check"></i>
-        </button>
       </div>
     </aside>
 
@@ -127,13 +135,12 @@
               <span>Food</span>
             </h1>
             <p class="para">
-              We will fill your tummy with delicious<br/>
+              We will fill your tummy with delicious<br />
               food and fast delivery.
             </p>
             <a href="#menu" class="btn">
               View Menu <i class="fa-solid fa-arrow-right"></i>
             </a>
-            
           </div>
           <div class="img-container">
             <img src="img/delivery-boy.png" alt="Delivery illustration" />
@@ -149,38 +156,41 @@
             <h3>How this website works</h3>
           </div>
           <div class="service-container">
-  <div class="service-card">
-    <div class="service-icon">
-      <i class="fa-solid fa-user"></i>
-    </div>
-    <h3>Create Account</h3>
-    <p>Sign up or log in to start ordering your favorite food.</p>
-  </div>
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <h3>Create Account</h3>
+              <p>Sign up or log in to start ordering your favorite food.</p>
+            </div>
 
-  <div class="service-card">
-    <div class="service-icon">
-      <i class="fa-solid fa-magnifying-glass"></i>
-    </div>
-    <h3>Choose Food</h3>
-    <p>Browse the menu and add the dishes you want to your cart.</p>
-  </div>
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <h3>Choose Food</h3>
+              <p>Browse the menu and add the dishes you want to your cart.</p>
+            </div>
 
-  <div class="service-card">
-    <div class="service-icon">
-      <i class="fa-solid fa-location-dot"></i>
-    </div>
-    <h3>Add Details</h3>
-    <p>Enter your delivery address, phone number, and payment method.</p>
-  </div>
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <h3>Add Details</h3>
+              <p>
+                Enter your delivery address, phone number, and payment method.
+              </p>
+            </div>
 
-  <div class="service-card">
-    <div class="service-icon">
-      <i class="fa-solid fa-motorcycle"></i>
-    </div>
-    <h3>Get It Delivered</h3>
-    <p>Confirm your order and we'll deliver it straight to your door.</p>
-  </div>
-</div>
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="fa-solid fa-motorcycle"></i>
+              </div>
+              <h3>Get It Delivered</h3>
+              <p>
+                Confirm your order and we'll deliver it straight to your door.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -209,8 +219,6 @@
         </div>
       </section>
     </main>
-
-    <!-- FOOTER -->
 
     <!-- toast notification -->
     <div class="toast" id="toast"></div>
